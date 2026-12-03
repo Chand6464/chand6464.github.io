@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Biswarup</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="site-title" style="text-decoration: none; color: inherit;">
+            <h1 style="display: flex; align-items: center; gap: 12px; justify-content: center;">
+                <span>Biswarup Roy</span>
+            </h1>
+        </a>
+        <nav>
+            <ul class="tab-nav">
+                <li class="tab active" data-tab="home">Home</li>
+                <li class="tab" data-tab="projects">Projects</li>
+                <li class="tab" data-tab="code">Code</li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Tab -->
+        <section id="home" class="tab-content active">
+            <h2>About Me</h2>
+            <p>Hello! My name is Biswarup Roy, and this is my school portfolio website. I created this to showcase some
+                of the projects I've worked on and to demonstrate what I've learned in class.</p>
+
+            <h3>Skills</h3>
+            <ul class="info-list">
+                <li>🧩 Problem-solving and critical thinking</li>
+                <li>💻 Basic coding (HTML, CSS, Python, or Scratch)</li>
+                <li>🗣️ Communication (writing, speaking, presenting)</li>
+                <li>🤝 Teamwork and collaboration</li>
+                <li>🎨 Creativity (art, music, design, or writing)</li>
+                <li>🗂️ Organization and time management</li>
+                <li>🔎 Research skills</li>
+                <li>➗ Basic math and science concepts</li>
+                <li>🌐 Digital literacy (using computers, internet safety)</li>
+                <li>🔄 Adaptability and willingness to learn new things</li>
+            </ul>
+
+            <h3>Hobbies</h3>
+            <ul class="info-list">
+                <li>📚 Reading books or comics</li>
+                <li>🏏 Playing sports (like cricket, football, basketball, badminton)</li>
+                <li>🎨 Drawing, painting, or other art</li>
+                <li>🎧 Listening to music</li>
+                <li>🎮 Playing video games</li>
+                <li>🎬 Watching movies or cartoons</li>
+                <li>🚴‍♂️ Cycling or outdoor activities</li>
+                <li>💻 Coding or building things</li>
+                <li>💃🕺 Dancing or singing</li>
+                <li>🌱 Gardening</li>
+                <li>🧩 Solving puzzles or brain teasers</li>
+                <li>📬 Collecting stamps, coins, or cards</li>
+                <li>👨‍🍳 Cooking or baking</li>
+                <li>📷 Photography</li>
+            </ul>
+        </section>
+
+        <!-- Projects Tab -->
+        <section id="projects" class="tab-content">
+            <h2 align="center">Maths Project</h2>
+            <div class="mac-window">
+                <div class="window-bar">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="window-title">Book1.xlsx</span>
+                    <a href="survey 10 people and result 1.xlsx" download class="download-button"
+                        title="Download Website Code">
+                        <img src="download.png" alt="Download"
+                            style="filter: invert(1); width:18px; vertical-align:middle; margin-right:6px;">
+                        Download
+                    </a>
+
+                </div>
+                <div class="excel-frame-wrapper">
+                    <iframe src="https://view.officeapps.live.com/op/embed.aspx?src=https%3A%2F%2Fchand6464.github.io%2Fportfolio%2Fsurvey%252010%2520people%2520and%2520result%25201.xlsx" width="100%" height="500" frameborder="0" title="Survey results spreadsheet"></iframe>
+        </section>
+
+        <!-- Code Tab -->
+        <section id="code" class="tab-content">
+            <h2 align="center">Website Code</h2>
+            <div class="vscode-window">
+                <div class="window-bar">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="window-title">Visual Studio Code</span>
+                    <a href="code.zip" download class="download-button" title="Download Website Code">
+                        <img src="download.png" alt="Download"
+                            style="filter: invert(1); width:18px; vertical-align:middle; margin-right:6px;">
+                        Download
+                    </a>
+
+                </div>
+                <div class="code-section">
+                    <h3>index.html</h3>
+                    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My Portfolio&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  ...
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+                    <h3>style.css</h3>
+                    <pre><code>* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #1b003b, #3b0066);
+  color: #e0d7f5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #d8b4fe;
+  margin-bottom: 20px;
+}
+
+/* Tab Navigation */
+.tab-nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+}
+
+.tab-nav li {
+  padding: 10px 20px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+  color: #e0d7f5;
+}
+
+.tab-nav li:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: scale(1.05);
+}
+
+.tab-nav li.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  font-weight: bold;
+}
+
+main {
+  max-width: 900px;
+  width: 100%;
+  margin-top: 30px;
+}
+
+.tab-content {
+  display: none;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.tab-content h2 {
+  color: #f3e8ff;
+  margin-bottom: 10px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mac-style window */
+.mac-window, .vscode-window {
+  background: #1e1e1e;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 20px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.window-bar {
+  background: #2c2c2c;
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 8px;
+  position: relative;
+}
+
+.window-bar .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.red { background: #ff5f56; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green { background: #27c93f; }
+
+.window-title {
+  color: #e0e0e0;
+  font-size: 14px;
+  margin-left: auto;
+  margin-right: auto;
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Excel iframe */
+.excel-frame-wrapper iframe {
+  width: 100%;
+  height: 900px;
+  border: none;
+  display: block;
+}
+
+/* VS Code code block */
+.code-section {
+  padding: 20px;
+  font-family: 'Fira Code', monospace;
+  color: #c5c5c5;
+  overflow-x: auto;
+}
+
+.code-section h3 {
+  color: #ffffff;
+  margin-bottom: 5px;
+}
+
+pre {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 10px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+/* Download button in window bar */
+.download-button {
+  margin-left: auto;
+  background-color: #444;
+  color: #eee;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.download-button:hover {
+  background-color: #666;
+}
+.info-list {
+  list-style: none;
+  margin-top: 10px;
+  padding-left: 0;
+}
+
+.info-list li {
+  margin-bottom: 8px;
+  padding-left: 20px;
+  position: relative;
+  color: #e0d7f5;
+}
+
+.info-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #d8b4fe;
+}
+
+}</code></pre>
+
+                    <h3>script.js</h3>
+                    <pre><code>const tabs = document.querySelectorAll('.tab');
+const contents = document.querySelectorAll('.tab-content');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    contents.forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
