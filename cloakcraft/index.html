@@ -29,6 +29,7 @@
       --font-pixel: "Pixelify Sans", "Courier New", monospace;
       --font-mono: ui-monospace, Menlo, Consolas, monospace;
 
+      color-scheme: dark;
       box-sizing: border-box;
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -36,6 +37,7 @@
 
     @media (prefers-color-scheme: light) {
       :root:not([data-theme="dark"]) {
+        color-scheme: light;
         --bg: #f1efe9;
         --fg: #1b1d21;
         --muted: #666a72;
@@ -47,6 +49,7 @@
     }
 
     :root[data-theme="light"] {
+      color-scheme: light;
       --bg: #f1efe9;
       --fg: #1b1d21;
       --muted: #666a72;
@@ -58,7 +61,6 @@
 
     /* ---------- Base ---------- */
     *, *::before, *::after { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -69,15 +71,8 @@
     }
 
     a { color: inherit; }
-
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 22px;
-    }
-
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 22px; }
     h1, h2 { font-family: var(--font-pixel); font-weight: 700; }
-
     h2 { margin: 72px 0 18px; font-size: 26px; }
 
     /* ---------- Header ---------- */
@@ -88,45 +83,22 @@
       padding: 20px 0;
       border-bottom: 1px solid var(--line);
     }
-
-    .site-header img {
-      width: 30px;
-      height: 30px;
-      image-rendering: pixelated;
-    }
-
+    .site-header img { width: 30px; height: 30px; image-rendering: pixelated; }
     .site-name { font: 700 20px var(--font-pixel); }
-
-    .site-nav {
-      display: flex;
-      gap: 22px;
-      margin-left: auto;
-      font-size: 15px;
-    }
-
+    .site-nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
     .site-nav a { color: var(--muted); text-decoration: none; }
     .site-nav a:hover { color: var(--fg); }
 
     /* ---------- Intro ---------- */
-    .intro {
-      max-width: 640px;
-      padding: 64px 0 40px;
-    }
-
+    .intro { max-width: 640px; padding: 64px 0 40px; }
     .intro h1 {
       margin: 0 0 20px;
       font-size: clamp(40px, 9vw, 64px);
       line-height: 1;
       letter-spacing: -0.5px;
     }
-
     .intro p { margin: 0 0 28px; font-size: 19px; }
-
-    .intro .small {
-      margin: 20px 0 0;
-      font-size: 15px;
-      color: var(--muted);
-    }
+    .intro .small { margin: 20px 0 0; font-size: 15px; color: var(--muted); }
 
     /* ---------- Buttons ---------- */
     .btn {
@@ -140,53 +112,17 @@
       border: 2px solid var(--accent-dark);
       border-bottom-width: 5px;
     }
-
-    .btn:active {
-      margin-top: 3px;
-      margin-bottom: 13px;
-      border-bottom-width: 2px;
-    }
-
-    .btn--outline {
-      background: transparent;
-      color: var(--fg);
-      border-color: var(--line);
-    }
-
-    .btn--modrinth {
-      background: #1bd96a;
-      color: #062b14;
-      border-color: #0f9448;
-    }
-
-    .btn--curseforge {
-      background: #f16436;
-      color: #fff;
-      border-color: #a8421f;
-    }
+    .btn:active { margin-top: 3px; margin-bottom: 13px; border-bottom-width: 2px; }
+    .btn--modrinth { background: #1bd96a; color: #062b14; border-color: #0f9448; }
+    .btn--curseforge { background: #f16436; color: #fff; border-color: #a8421f; }
 
     /* ---------- Screenshot ---------- */
     .screenshot { margin: 0 0 8px; }
-
-    .screenshot img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border: 1px solid var(--line);
-    }
-
-    .screenshot figcaption {
-      margin-top: 8px;
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .screenshot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+    .screenshot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
 
     /* ---------- Feature list ---------- */
-    .features {
-      margin: 0;
-      border-top: 1px solid var(--line);
-    }
-
+    .features { margin: 0; border-top: 1px solid var(--line); }
     .features > div {
       display: grid;
       grid-template-columns: 200px 1fr;
@@ -194,50 +130,35 @@
       padding: 14px 0;
       border-bottom: 1px solid var(--line);
     }
-
     .features dt { font-weight: 600; }
     .features dd { margin: 0; color: var(--muted); }
 
     /* ---------- Downloads ---------- */
     #downloads { scroll-margin-top: 16px; }
 
-    .versions {
+    .picker { max-width: 440px; }
+    .picker label { display: block; margin-bottom: 8px; font-weight: 600; }
+
+    .picker select {
       width: 100%;
-      border-collapse: collapse;
-      font-size: 15px;
+      padding: 12px;
+      font: inherit;
+      background: var(--bg);
+      color: var(--fg);
+      border: 2px solid var(--line);
+      border-radius: 0;
     }
+    .picker select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    .versions th {
-      padding: 8px 10px 8px 0;
-      text-align: left;
-      font: 500 13px var(--font-pixel);
-      color: var(--muted);
-      border-bottom: 1px solid var(--line);
-    }
+    .result { margin-top: 14px; padding: 16px; border: 2px solid var(--line); }
+    .result[hidden] { display: none; }
+    .result strong { display: block; }
+    .result p { margin: 0 0 4px; font-size: 14px; color: var(--muted); }
+    .result .file { font: 13px var(--font-mono); word-break: break-all; }
+    .result .btn { display: block; margin: 14px 0 0; text-align: center; }
+    .result .btn:active { margin-top: 17px; margin-bottom: 0; }
 
-    .versions td {
-      padding: 14px 10px 14px 0;
-      vertical-align: middle;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .versions .file {
-      font: 13px var(--font-mono);
-      color: var(--muted);
-      word-break: break-all;
-    }
-
-    .versions .download {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .note {
-      margin-top: 16px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
+    .note { margin-top: 16px; font-size: 14px; color: var(--muted); }
     .note a { color: var(--fg); }
 
     /* ---------- Footer ---------- */
@@ -257,43 +178,13 @@
     @media (max-width: 620px) {
       body { font-size: 16px; }
       h2 { margin-top: 52px; }
-
       .site-header { padding: 14px 0; }
       .site-name { font-size: 18px; }
       .site-nav { gap: 14px; font-size: 14px; }
-
       .intro { padding: 36px 0 28px; }
       .intro p { font-size: 17px; }
-
       .btn { display: block; margin-right: 0; text-align: center; }
-
       .features > div { grid-template-columns: 1fr; gap: 2px; }
-
-      /* Version table becomes a list of rows */
-      .versions thead,
-      .versions .file { display: none; }
-
-      .versions tr {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: center;
-        padding: 12px 0;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .versions td { padding: 0; border: 0; }
-      .versions td:nth-child(1) { font-weight: 600; }
-      .versions td:nth-child(2) { grid-column: 1; font-size: 14px; color: var(--muted); }
-      .versions td:last-child { grid-column: 2; grid-row: 1 / 3; }
-
-      .versions .download {
-        display: inline-block;
-        padding: 10px 18px;
-        background: var(--accent);
-        color: var(--on-accent);
-        text-decoration: none;
-      }
-
       .site-footer { flex-direction: column; gap: 6px; }
     }
   </style>
@@ -320,7 +211,7 @@
       <a class="btn btn--modrinth" href="https://modrinth.com/mod/cloakcraft/" target="_blank" rel="noopener">View on Modrinth</a>
       <a class="btn btn--curseforge" href="https://www.curseforge.com/minecraft/mc-mods/cloakcraft" target="_blank" rel="noopener">View on CurseForge</a>
 
-      <p class="small">For Minecraft 1.21.11 through 26.3. Also available on Modrinth and CurseForge.</p>
+      <p class="small">For Minecraft 1.21.11 through 26.3.</p>
     </section>
 
     <figure class="screenshot">
@@ -356,17 +247,19 @@
 
     <section id="downloads">
       <h2>Downloads</h2>
-      <table class="versions">
-        <thead>
-          <tr>
-            <th>Version</th>
-            <th>Minecraft</th>
-            <th class="file">File</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody id="version-list"></tbody>
-      </table>
+      <div class="picker">
+        <label for="mc-version">Select your Minecraft version</label>
+        <select id="mc-version">
+          <option value="">Choose a version</option>
+        </select>
+
+        <div class="result" id="result" aria-live="polite" hidden>
+          <strong id="result-title"></strong>
+          <p id="result-games"></p>
+          <p class="file" id="result-file"></p>
+          <a class="btn" id="result-link" href="#">Download</a>
+        </div>
+      </div>
       <p class="note">Also available on <a href="https://modrinth.com/mod/cloakcraft/" target="_blank" rel="noopener">Modrinth</a> and <a href="https://www.curseforge.com/minecraft/mc-mods/cloakcraft" target="_blank" rel="noopener">CurseForge</a>. Every release is listed on <a href="https://github.com/Chand6464/CloakCraft/releases">GitHub</a>.</p>
     </section>
 
@@ -378,25 +271,39 @@
   </div>
 
   <script>
-    // To add a release, add its Minecraft version to the list (newest first).
-    // Files are expected at: <releases>/download/<mc>/cloakcraft-<mod>+mc<mc>.jar
+    // To add a release, add a line here (newest first).
+    // tag = the GitHub release and jar suffix, games = versions that jar supports.
+    // Files are expected at: <releases>/download/<tag>/cloakcraft-<mod>+mc<tag>.jar
     const MOD_VERSION = "1.1.0";
-    const MC_VERSIONS = ["26.3", "26.2", "26.1", "1.21.11"];
+    const BUILDS = [
+      { tag: "26.3",    games: ["26.3"] },
+      { tag: "26.2",    games: ["26.2"] },
+      { tag: "26.1",    games: ["26.1", "26.1.1", "26.1.2"] },
+      { tag: "1.21.11", games: ["1.21.11"] },
+    ];
     const RELEASES = "https://github.com/Chand6464/CloakCraft/releases/download";
 
-    const rows = MC_VERSIONS.map((mc) => {
-      const file = `cloakcraft-${MOD_VERSION}+mc${mc}.jar`;
-      const url = `${RELEASES}/${mc}/${file}`;
-      return `
-        <tr>
-          <td>${MOD_VERSION}</td>
-          <td>${mc}</td>
-          <td class="file">${file}</td>
-          <td><a class="download" href="${url}">Download</a></td>
-        </tr>`;
+    const select = document.getElementById("mc-version");
+    const result = document.getElementById("result");
+
+    BUILDS.forEach((build, i) => {
+      select.add(new Option(build.games.join(" / "), i));
     });
 
-    document.getElementById("version-list").innerHTML = rows.join("");
+    function showBuild() {
+      const build = BUILDS[select.value];
+      result.hidden = select.value === "";
+      if (result.hidden) return;
+
+      const file = `cloakcraft-${MOD_VERSION}+mc${build.tag}.jar`;
+      document.getElementById("result-title").textContent = `CloakCraft ${MOD_VERSION} for Fabric`;
+      document.getElementById("result-games").textContent = `Minecraft ${build.games.join(", ")}`;
+      document.getElementById("result-file").textContent = file;
+      document.getElementById("result-link").href = `${RELEASES}/${build.tag}/${file}`;
+    }
+
+    select.addEventListener("change", showBuild);
+    showBuild();
   </script>
 </body>
 </html>
