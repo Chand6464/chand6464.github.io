@@ -85,6 +85,10 @@ select:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 .file{font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);margin:12px 0 0;word-break:break-all}
 .note{color:var(--mute);font-size:15px;margin-top:22px}
 
+.all{margin-top:38px}
+.all h3{font:700 20px "Pixelify Sans","Courier New",monospace;margin:18px 0 10px}
+.chips a{display:inline-block;border:2px solid var(--line);background:var(--bg);padding:6px 14px;margin:0 8px 8px 0;text-decoration:none;font:15px ui-monospace,Menlo,Consolas,monospace}
+.chips a:hover{background:var(--accent);color:var(--accent-ink)}
 footer{padding:30px 0 40px;border-top:2px solid var(--line);font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
@@ -128,7 +132,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         <p>It’s open source, free, and the jars you download here are the exact ones published on GitHub.</p>
       </div>
       <dl>
-        <dt>Version</dt><dd>1.0.0 for Minecraft 1.21.11</dd>
+        <dt>Version</dt><dd>1.0.0 for Minecraft 1.21 to 1.21.11 and 26.1 to 26.4.1</dd>
         <dt>Source</dt><dd><a href="https://github.com/Chand6464/NameTag-Icon">github.com/Chand6464/NameTag-Icon</a></dd>
         <dt>Found a bug?</dt><dd>Open an issue on GitHub.</dd>
       </dl>
@@ -152,6 +156,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       </div>
       <p class="note">Downloads come straight from GitHub Releases. Make sure the version matches your game.</p>
     </div>
+    <div class="all" id="all">
+      <p class="note" style="margin:0">Or grab a version directly:</p>
   </div>
 </section>
 
@@ -164,17 +170,32 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 <script>
 // Edit this list to match the releases you've published on GitHub.
-var VERSIONS = ["1.21.11"];
+var RELEASES = [
+  {label:"1.21.x", tag:"1.21.x", versions:["1.21.11","1.21.10","1.21.9","1.21.8","1.21.7","1.21.6","1.21.5","1.21.4","1.21.3","1.21.2","1.21.1","1.21"]},
+  {label:"26.x", tag:"26.x", versions:["26.4.1","26.4","26.3","26.2","26.1.2","26.1.1","26.1"]}
+];
 var MOD = "1.0.0";
 var sel = document.getElementById("ver"), box = document.getElementById("dlwrap"),
     dl = document.getElementById("dl"), fn = document.getElementById("fname");
 
-VERSIONS.forEach(function(v){
-  var o = document.createElement("option"); o.value = v; o.textContent = "Minecraft " + v; sel.appendChild(o);
+function fname_(v){ return "nametag-icon-" + MOD + "+mc" + v + ".jar"; }
+var TAGOF = {};
+function link(v){ return "https://github.com/Chand6464/NameTag-Icon/releases/download/" + TAGOF[v] + "/" + fname_(v); }
+var all = document.getElementById("all");
+RELEASES.forEach(function(g){
+  var og = document.createElement("optgroup"); og.label = g.label;
+  var h = document.createElement("h3"); h.textContent = g.label;
+  var row = document.createElement("div"); row.className = "chips";
+  g.versions.forEach(function(v){
+    TAGOF[v] = g.tag;
+    var o = document.createElement("option"); o.value = v; o.textContent = "Minecraft " + v; og.appendChild(o);
+    var a = document.createElement("a"); a.href = link(v); a.textContent = v; row.appendChild(a);
+  });
+  sel.appendChild(og); all.appendChild(h); all.appendChild(row);
 });
 sel.addEventListener("change", function(){
-  var v = sel.value, name = "nametag-icon-" + MOD + "+mc" + v + ".jar";
-  dl.href = "https://github.com/Chand6464/NameTag-Icon/releases/download/" + v + "/" + name;
+  var v = sel.value, name = fname_(v);
+  dl.href = link(v);
   fn.textContent = name;
   box.hidden = false;
 });
