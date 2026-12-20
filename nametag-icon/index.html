@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>NameTag Icons – a Minecraft mod</title>
 <meta name="claude:search" content="Download page for NameTag Icons, a Minecraft mod that puts small icons next to player nametags. Pick a Minecraft version from a dropdown and download the jar from GitHub releases. Blocky, stone-and-grass look. Also known as a nametag mod or player icon mod.">
+<link rel="icon" href="icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +54,9 @@ h1{font-size:clamp(40px,7vw,64px);margin:0 0 18px}
 /* in-game style nametag preview */
 .scene{background:
   linear-gradient(var(--panel),var(--panel));
-  border:2px solid var(--line);padding:46px 20px 30px;text-align:center;position:relative}
+  border:2px solid var(--line);text-align:center;position:relative;overflow:hidden}
+.mock{padding:46px 20px 30px}
+.shot{display:block;width:100%;height:auto;image-rendering:pixelated}
 .scene small{position:absolute;left:12px;bottom:8px;font-size:12px;color:var(--mute)}
 .nt{display:inline-flex;align-items:center;gap:6px;background:var(--tag);color:#fff;
   font:500 18px "Pixelify Sans","Courier New",monospace;padding:3px 9px 3px 4px;margin:7px 0}
@@ -96,7 +99,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <body>
 <div class="wrap">
   <header>
-    <a class="brand" href="#top"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAbFBMVEWLi4ufoaFycG2Hh4dBQUGCgoKxs7E3Nzf///87Ozv+/v4vLy96enozMzNISEhTVFQlJSVfX15vaV7oyIzRr3FcRRvk8PCywL/BqXurkmSZiGqQmJndwIdHPSl/ZTV4kp1dh5zE09TW5OTU4+PN/3fxAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAC80lEQVRYw92X63KbMBCFxUqCUN2QABuwHdvp+79jzypNZ5o4jSV3pjPdH8Ai+FgdrVZC9A+Yt9aKvqs3L2B/BVDdhcMrQGlRZ823p6c7AM3L95e2bQ+1gEOz2+32+73VlYBdthdGVAOueLtp91GWA2QG7A+wpgZgY3vdXZuolL+cm1AKkJoSA0Sw2tYAdKSp3V/b+aSFrgBY2tYMeJ6T1OfzuRQQ0zSN0L+dmNCcL2UAm5bpuGwQnwH6fInelwCg33E8LkkcWgYc8H3SBYkk0zqOx5Qo0TQBcCEfSlLZ2m0BYNsSdFzW51MMsWQ2ypjGbEtaxmmdT5HIFgAsLQsiWDeIgPifT58lyicACf2OtI4bIYZpmueoiwqKTut05OiJxiP0U55EMWBZxmXbtiP3/8Po3wEYibKGr/oJURMBRPyjfl8ARhYR+p1Il1dlGQNmEW3Qr1e2pqxLiuuKFJznIGXduhBntj6k2oVFphOs1/UrkyQ2WQJIPNyfjXnMZv8IUB0J6fzt6myM6YyJXwCc1U4JiU2H5IIgNXdMWyyJMvSD6/HUz0a02rxS/gYYho4AoLxvwJH67nXxd/yKZ0cENCIOfqbr3wMcDQYAOwyM6gYzDE479pz9BYBnfDR89yNAUgYopYwhBNCD6TqlEMwbgNDocIe0dTcAwhplgzPGAWA75QGAZ9wbgDpuBCPEaG4BIGJwIQSOwJIFwPRweVHOAGe4UVnlYLcAEo1508YAvORsMOy+RRCzpyT35IMGkQuPD+gGBPLa8a1eSsUi5uucUKweBf5Izoo7N1nvzTMmiHqAZBMPAL6ejbxz1Y8A/NANDwGk4lEM3ns0EE6Ujz7cXVBUJzHosKCpx6mn0LEbCwCyUyn5jnyXUjSKT2lwsgSAgHXQChmkGYDbphiASVkF8JjFuse06x1h8iDxQxmAdbM6H1HOWDwZXM6POwGaf8Zy4eMxzXVQ86XWdX8sD//y/P8Aj6rZtHW2ZwAq5mH3VG//HvADMnlOFI7QubQAAAAASUVORK5CYII=" alt="">NameTag Icons</a>
+    <a class="brand" href="#top"><img src="icon.png" alt="">NameTag Icons</a>
     <nav><a href="#about">About</a><a href="https://github.com/Chand6464/NameTag-Icon">Source</a></nav>
   </header>
 
@@ -106,10 +109,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       <p class="lede">NameTag Icons is a small Minecraft mod that shows an icon beside the name floating above a player’s head.</p>
       <a class="btn" href="#download" id="go">Download</a><a class="btn ghost" href="https://github.com/Chand6464/NameTag-Icon">View source</a>
     </div>
-    <div class="scene" aria-label="Preview of a nametag with an icon">
-      <div class="nt"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAbFBMVEWLi4ufoaFycG2Hh4dBQUGCgoKxs7E3Nzf///87Ozv+/v4vLy96enozMzNISEhTVFQlJSVfX15vaV7oyIzRr3FcRRvk8PCywL/BqXurkmSZiGqQmJndwIdHPSl/ZTV4kp1dh5zE09TW5OTU4+PN/3fxAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAC80lEQVRYw92X63KbMBCFxUqCUN2QABuwHdvp+79jzypNZ5o4jSV3pjPdH8Ai+FgdrVZC9A+Yt9aKvqs3L2B/BVDdhcMrQGlRZ823p6c7AM3L95e2bQ+1gEOz2+32+73VlYBdthdGVAOueLtp91GWA2QG7A+wpgZgY3vdXZuolL+cm1AKkJoSA0Sw2tYAdKSp3V/b+aSFrgBY2tYMeJ6T1OfzuRQQ0zSN0L+dmNCcL2UAm5bpuGwQnwH6fInelwCg33E8LkkcWgYc8H3SBYkk0zqOx5Qo0TQBcCEfSlLZ2m0BYNsSdFzW51MMsWQ2ypjGbEtaxmmdT5HIFgAsLQsiWDeIgPifT58lyicACf2OtI4bIYZpmueoiwqKTut05OiJxiP0U55EMWBZxmXbtiP3/8Po3wEYibKGr/oJURMBRPyjfl8ARhYR+p1Il1dlGQNmEW3Qr1e2pqxLiuuKFJznIGXduhBntj6k2oVFphOs1/UrkyQ2WQJIPNyfjXnMZv8IUB0J6fzt6myM6YyJXwCc1U4JiU2H5IIgNXdMWyyJMvSD6/HUz0a02rxS/gYYho4AoLxvwJH67nXxd/yKZ0cENCIOfqbr3wMcDQYAOwyM6gYzDE479pz9BYBnfDR89yNAUgYopYwhBNCD6TqlEMwbgNDocIe0dTcAwhplgzPGAWA75QGAZ9wbgDpuBCPEaG4BIGJwIQSOwJIFwPRweVHOAGe4UVnlYLcAEo1508YAvORsMOy+RRCzpyT35IMGkQuPD+gGBPLa8a1eSsUi5uucUKweBf5Izoo7N1nvzTMmiHqAZBMPAL6ejbxz1Y8A/NANDwGk4lEM3ns0EE6Ujz7cXVBUJzHosKCpx6mn0LEbCwCyUyn5jnyXUjSKT2lwsgSAgHXQChmkGYDbphiASVkF8JjFuse06x1h8iDxQxmAdbM6H1HOWDwZXM6POwGaf8Zy4eMxzXVQ86XWdX8sD//y/P8Aj6rZtHW2ZwAq5mH3VG//HvADMnlOFI7QubQAAAAASUVORK5CYII=" alt="">Steve</div><br>
+    <div class="scene">
+      <img class="shot" src="playernametag.png" alt="A player nametag with the NameTag Icons icon next to the name" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+      <div class="mock" hidden>
+      <div class="nt"><img src="icon.png" alt="">Steve</div><br>
       <div class="nt plain">Alex</div>
-      <small>Mockup, not a screenshot</small>
+      <small>Mockup, not a screenshot</small></div>
     </div>
   </div>
 </div>
