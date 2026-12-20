@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NameTag Icons – a Minecraft mod</title>
+<meta name="claude:search" content="Download page for NameTag Icons, a Minecraft mod that puts small icons next to player nametags. Pick a Minecraft version from a dropdown and download the jar from GitHub releases. Blocky, stone-and-grass look. Also known as a nametag mod or player icon mod.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#efeae0; --ink:#1d1b17; --mute:#5d584d; --panel:#e3ddd0; --line:#1d1b17;
+  --accent:#3f7d2b; --accent-ink:#fff; --tag:rgba(0,0,0,.55);
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1a1917; --ink:#ece7da; --mute:#a39d8e; --panel:#252320; --line:#ece7da;
+    --accent:#5fa443; --accent-ink:#0f1a0a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1a1917; --ink:#ece7da; --mute:#a39d8e; --panel:#252320; --line:#ece7da;
+  --accent:#5fa443; --accent-ink:#0f1a0a; color-scheme:dark;
+}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+h1,h2,.brand{font-family:"Pixelify Sans","Courier New",monospace;font-weight:700;letter-spacing:.01em;line-height:1.1}
+a{color:inherit}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;text-decoration:none}
+.brand img{width:36px;height:36px;image-rendering:pixelated}
+header nav a{font-size:15px;margin-left:20px;color:var(--mute)}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 72px}
+h1{font-size:clamp(40px,7vw,64px);margin:0 0 18px}
+.lede{max-width:34ch;color:var(--mute);margin:0 0 28px}
+
+.btn{display:inline-block;font:700 19px "Pixelify Sans","Courier New",monospace;
+  background:var(--accent);color:var(--accent-ink);text-decoration:none;cursor:pointer;
+  padding:12px 26px;border:2px solid var(--line);
+  box-shadow:inset -3px -3px 0 rgba(0,0,0,.28),inset 3px 3px 0 rgba(255,255,255,.28),4px 4px 0 var(--line)}
+.btn:active{transform:translate(2px,2px);box-shadow:inset -3px -3px 0 rgba(0,0,0,.28),inset 3px 3px 0 rgba(255,255,255,.28),2px 2px 0 var(--line)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:4px 4px 0 var(--line);margin-left:10px}
+
+/* in-game style nametag preview */
+.scene{background:
+  linear-gradient(var(--panel),var(--panel));
+  border:2px solid var(--line);padding:46px 20px 30px;text-align:center;position:relative}
+.scene small{position:absolute;left:12px;bottom:8px;font-size:12px;color:var(--mute)}
+.nt{display:inline-flex;align-items:center;gap:6px;background:var(--tag);color:#fff;
+  font:500 18px "Pixelify Sans","Courier New",monospace;padding:3px 9px 3px 4px;margin:7px 0}
+.nt img{width:22px;height:22px;image-rendering:pixelated}
+.nt.plain{padding-left:9px}
+
+section{padding:56px 0;border-top:2px solid var(--line)}
+h2{font-size:32px;margin:0 0 18px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cols p{margin:0 0 14px}
+dl{margin:0}
+dt{font-weight:700;margin-top:12px}
+dd{margin:0;color:var(--mute)}
+
+#download{background:var(--panel)}
+.dl-box{max-width:460px}
+label{display:block;font-weight:700;margin-bottom:8px}
+.sel{position:relative}
+select{width:100%;appearance:none;-webkit-appearance:none;font:inherit;font-size:18px;color:var(--ink);
+  background:var(--bg);border:2px solid var(--line);padding:12px 44px 12px 14px;border-radius:0;cursor:pointer}
+.sel::after{content:"";position:absolute;right:16px;top:50%;width:9px;height:9px;margin-top:-7px;
+  border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg);pointer-events:none}
+select:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#dlwrap{margin-top:22px}
+#dlwrap[hidden]{display:none}
+.file{font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);margin:12px 0 0;word-break:break-all}
+.note{color:var(--mute);font-size:15px;margin-top:22px}
+
+footer{padding:30px 0 40px;border-top:2px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media(max-width:700px){
+  .hero,.cols{grid-template-columns:1fr}
+  .hero{padding:32px 0 48px;gap:32px}
+  .btn.ghost{margin:14px 0 0}
+  header nav a:first-child{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#top"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAbFBMVEWLi4ufoaFycG2Hh4dBQUGCgoKxs7E3Nzf///87Ozv+/v4vLy96enozMzNISEhTVFQlJSVfX15vaV7oyIzRr3FcRRvk8PCywL/BqXurkmSZiGqQmJndwIdHPSl/ZTV4kp1dh5zE09TW5OTU4+PN/3fxAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAC80lEQVRYw92X63KbMBCFxUqCUN2QABuwHdvp+79jzypNZ5o4jSV3pjPdH8Ai+FgdrVZC9A+Yt9aKvqs3L2B/BVDdhcMrQGlRZ823p6c7AM3L95e2bQ+1gEOz2+32+73VlYBdthdGVAOueLtp91GWA2QG7A+wpgZgY3vdXZuolL+cm1AKkJoSA0Sw2tYAdKSp3V/b+aSFrgBY2tYMeJ6T1OfzuRQQ0zSN0L+dmNCcL2UAm5bpuGwQnwH6fInelwCg33E8LkkcWgYc8H3SBYkk0zqOx5Qo0TQBcCEfSlLZ2m0BYNsSdFzW51MMsWQ2ypjGbEtaxmmdT5HIFgAsLQsiWDeIgPifT58lyicACf2OtI4bIYZpmueoiwqKTut05OiJxiP0U55EMWBZxmXbtiP3/8Po3wEYibKGr/oJURMBRPyjfl8ARhYR+p1Il1dlGQNmEW3Qr1e2pqxLiuuKFJznIGXduhBntj6k2oVFphOs1/UrkyQ2WQJIPNyfjXnMZv8IUB0J6fzt6myM6YyJXwCc1U4JiU2H5IIgNXdMWyyJMvSD6/HUz0a02rxS/gYYho4AoLxvwJH67nXxd/yKZ0cENCIOfqbr3wMcDQYAOwyM6gYzDE479pz9BYBnfDR89yNAUgYopYwhBNCD6TqlEMwbgNDocIe0dTcAwhplgzPGAWA75QGAZ9wbgDpuBCPEaG4BIGJwIQSOwJIFwPRweVHOAGe4UVnlYLcAEo1508YAvORsMOy+RRCzpyT35IMGkQuPD+gGBPLa8a1eSsUi5uucUKweBf5Izoo7N1nvzTMmiHqAZBMPAL6ejbxz1Y8A/NANDwGk4lEM3ns0EE6Ujz7cXVBUJzHosKCpx6mn0LEbCwCyUyn5jnyXUjSKT2lwsgSAgHXQChmkGYDbphiASVkF8JjFuse06x1h8iDxQxmAdbM6H1HOWDwZXM6POwGaf8Zy4eMxzXVQ86XWdX8sD//y/P8Aj6rZtHW2ZwAq5mH3VG//HvADMnlOFI7QubQAAAAASUVORK5CYII=" alt="">NameTag Icons</a>
+    <nav><a href="#about">About</a><a href="https://github.com/Chand6464/NameTag-Icon">Source</a></nav>
+  </header>
+
+  <div class="hero" id="top">
+    <div>
+      <h1>Little icons on big nametags.</h1>
+      <p class="lede">NameTag Icons is a small Minecraft mod that shows an icon beside the name floating above a player’s head.</p>
+      <a class="btn" href="#download" id="go">Download</a><a class="btn ghost" href="https://github.com/Chand6464/NameTag-Icon">View source</a>
+    </div>
+    <div class="scene" aria-label="Preview of a nametag with an icon">
+      <div class="nt"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAbFBMVEWLi4ufoaFycG2Hh4dBQUGCgoKxs7E3Nzf///87Ozv+/v4vLy96enozMzNISEhTVFQlJSVfX15vaV7oyIzRr3FcRRvk8PCywL/BqXurkmSZiGqQmJndwIdHPSl/ZTV4kp1dh5zE09TW5OTU4+PN/3fxAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAC80lEQVRYw92X63KbMBCFxUqCUN2QABuwHdvp+79jzypNZ5o4jSV3pjPdH8Ai+FgdrVZC9A+Yt9aKvqs3L2B/BVDdhcMrQGlRZ823p6c7AM3L95e2bQ+1gEOz2+32+73VlYBdthdGVAOueLtp91GWA2QG7A+wpgZgY3vdXZuolL+cm1AKkJoSA0Sw2tYAdKSp3V/b+aSFrgBY2tYMeJ6T1OfzuRQQ0zSN0L+dmNCcL2UAm5bpuGwQnwH6fInelwCg33E8LkkcWgYc8H3SBYkk0zqOx5Qo0TQBcCEfSlLZ2m0BYNsSdFzW51MMsWQ2ypjGbEtaxmmdT5HIFgAsLQsiWDeIgPifT58lyicACf2OtI4bIYZpmueoiwqKTut05OiJxiP0U55EMWBZxmXbtiP3/8Po3wEYibKGr/oJURMBRPyjfl8ARhYR+p1Il1dlGQNmEW3Qr1e2pqxLiuuKFJznIGXduhBntj6k2oVFphOs1/UrkyQ2WQJIPNyfjXnMZv8IUB0J6fzt6myM6YyJXwCc1U4JiU2H5IIgNXdMWyyJMvSD6/HUz0a02rxS/gYYho4AoLxvwJH67nXxd/yKZ0cENCIOfqbr3wMcDQYAOwyM6gYzDE479pz9BYBnfDR89yNAUgYopYwhBNCD6TqlEMwbgNDocIe0dTcAwhplgzPGAWA75QGAZ9wbgDpuBCPEaG4BIGJwIQSOwJIFwPRweVHOAGe4UVnlYLcAEo1508YAvORsMOy+RRCzpyT35IMGkQuPD+gGBPLa8a1eSsUi5uucUKweBf5Izoo7N1nvzTMmiHqAZBMPAL6ejbxz1Y8A/NANDwGk4lEM3ns0EE6Ujz7cXVBUJzHosKCpx6mn0LEbCwCyUyn5jnyXUjSKT2lwsgSAgHXQChmkGYDbphiASVkF8JjFuse06x1h8iDxQxmAdbM6H1HOWDwZXM6POwGaf8Zy4eMxzXVQ86XWdX8sD//y/P8Aj6rZtHW2ZwAq5mH3VG//HvADMnlOFI7QubQAAAAASUVORK5CYII=" alt="">Steve</div><br>
+      <div class="nt plain">Alex</div>
+      <small>Mockup, not a screenshot</small>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="cols">
+      <div>
+        <p>Vanilla nametags are just text. This mod adds a small icon next to the name so players are easier to tell apart at a glance.</p>
+        <p>It’s open source, free, and the jars you download here are the exact ones published on GitHub.</p>
+      </div>
+      <dl>
+        <dt>Version</dt><dd>1.0.0 for Minecraft 1.21.11</dd>
+        <dt>Source</dt><dd><a href="https://github.com/Chand6464/NameTag-Icon">github.com/Chand6464/NameTag-Icon</a></dd>
+        <dt>Found a bug?</dt><dd>Open an issue on GitHub.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>Download</h2>
+    <div class="dl-box">
+      <label for="ver">Minecraft version</label>
+      <div class="sel">
+        <select id="ver">
+          <option value="" selected disabled>Choose a version…</option>
+        </select>
+      </div>
+      <div id="dlwrap" hidden>
+        <a class="btn" id="dl" href="#">Download .jar</a>
+        <p class="file" id="fname"></p>
+      </div>
+      <p class="note">Downloads come straight from GitHub Releases. Make sure the version matches your game.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>NameTag Icons is not affiliated with Mojang or Microsoft.</span>
+    <a href="https://github.com/Chand6464/NameTag-Icon">GitHub</a>
+  </div>
+</footer>
+
+<script>
+// Edit this list to match the releases you've published on GitHub.
+var VERSIONS = ["1.21.11"];
+var MOD = "1.0.0";
+var sel = document.getElementById("ver"), box = document.getElementById("dlwrap"),
+    dl = document.getElementById("dl"), fn = document.getElementById("fname");
+
+VERSIONS.forEach(function(v){
+  var o = document.createElement("option"); o.value = v; o.textContent = "Minecraft " + v; sel.appendChild(o);
+});
+sel.addEventListener("change", function(){
+  var v = sel.value, name = "nametag-icon-" + MOD + "+mc" + v + ".jar";
+  dl.href = "https://github.com/Chand6464/NameTag-Icon/releases/download/" + v + "/" + name;
+  fn.textContent = name;
+  box.hidden = false;
+});
+document.getElementById("go").addEventListener("click", function(){
+  setTimeout(function(){ try{ sel.focus({preventScroll:true}); }catch(e){} }, 600);
+});
+</script>
+</body>
+</html>
