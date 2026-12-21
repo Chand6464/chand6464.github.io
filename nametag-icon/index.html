@@ -171,23 +171,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <script>
 // Edit this list to match the releases you've published on GitHub.
 var RELEASES = [
-  {label:"1.21.x", tag:"1.21.x", versions:["1.21.11","1.21.10","1.21.9","1.21.8","1.21.7","1.21.6","1.21.5","1.21.4","1.21.3","1.21.2","1.21.1","1.21"]},
-  {label:"26.x", tag:"26.x", versions:["26.4.1","26.4","26.3","26.2","26.1.2","26.1.1","26.1"]}
+  {label:"1.21.x", versions:["1.21.11","1.21.10","1.21.9","1.21.8","1.21.7","1.21.6","1.21.5","1.21.4","1.21.3","1.21.2","1.21.1","1.21"]},
+  {label:"26.x", versions:["26.4.1","26.4","26.3","26.2","26.1.2","26.1.1","26.1"]}
 ];
+// Latest release. Tag is "v" + MOD, so changing this updates every link.
 var MOD = "1.0.0";
 var sel = document.getElementById("ver"), box = document.getElementById("dlwrap"),
     dl = document.getElementById("dl"), fn = document.getElementById("fname");
 
 function fname_(v){ return "nametag-icon-" + MOD + "+mc" + v + ".jar"; }
-var TAGOF = {};
-function link(v){ return "https://github.com/Chand6464/NameTag-Icon/releases/download/" + TAGOF[v] + "/" + fname_(v); }
+function link(v){ return "https://github.com/Chand6464/NameTag-Icon/releases/download/v" + MOD + "/" + fname_(v); }
 var all = document.getElementById("all");
 RELEASES.forEach(function(g){
   var og = document.createElement("optgroup"); og.label = g.label;
   var h = document.createElement("h3"); h.textContent = g.label;
   var row = document.createElement("div"); row.className = "chips";
   g.versions.forEach(function(v){
-    TAGOF[v] = g.tag;
     var o = document.createElement("option"); o.value = v; o.textContent = "Minecraft " + v; og.appendChild(o);
     var a = document.createElement("a"); a.href = link(v); a.textContent = v; row.appendChild(a);
   });
